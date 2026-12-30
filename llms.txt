@@ -1,0 +1,47 @@
+# Amazon Bestsellers Scraper Agent Skill
+
+> Portable SKILL.md skill and Python CLI for fetching the full top 100 ranked products of any Amazon Best Sellers or New Releases category as flat JSON rows through the Amazon Bestsellers Scraper Apify Actor, with rank, ASIN, title, clean /dp/ link, price, priceText, ISO currency, rating, reviewCount, numberOfOffers, image, category name and node id, parentCategoryUrl, listType and marketplace across 8 Amazon marketplaces with optional subcategory walks.
+
+## Install
+
+- Command: `npx skills add benthepythondev00/amazon-bestsellers-scraper-skill --skill amazon-bestsellers-scraper -y`
+- Skill file: https://raw.githubusercontent.com/benthepythondev00/amazon-bestsellers-scraper-skill/main/skills/amazon-bestsellers-scraper/SKILL.md
+- Live Actor: https://apify.com/benthepythondev/amazon-bestsellers-scraper
+- Markdown twin: https://apify.com/benthepythondev/amazon-bestsellers-scraper.md
+- MCP endpoint: https://mcp.apify.com/?tools=benthepythondev/amazon-bestsellers-scraper
+- Standby endpoint: https://benthepythondev--amazon-bestsellers-scraper.apify.actor
+
+## What it does
+
+- Inputs (9 optional keys): `categoryUrls` (Best Sellers or New Releases links, max 20, schema default Headphones & Earbuds on amazon.com), `categories` (slugs such as `electronics` or `electronics/172541`, max 20), `marketplace` (`com`, `co.uk`, `de`, `fr`, `it`, `es`, `ca`, `co.jp`), `listType` (`bestsellers` or `new-releases`), `maxItemsPerCategory` (1 to 100, default 100), `includeSubcategories`, `maxCategories` (1 to 5000, default 20), `language` (`local` or `en`) and `debug`.
+- Returns 21 flat fields per row: `rank`, `asin`, `title`, `url`, `image`, `price`, `priceText`, `currency`, `numberOfOffers`, `rating`, `reviewCount`, `category`, `categoryId`, `categoryUrl`, `parentCategoryUrl`, `listType`, `marketplace`, `position`, `name`, `thumbnail`, `scrapedAt`.
+- `position`, `name` and `thumbnail` repeat `rank`, `title` and `image` under the names `junglee/amazon-bestsellers` uses; `currency` is an ISO code (`USD`, `GBP`, `EUR`, `CAD`, `JPY`) and the symbol is in `priceText`.
+- Latest live build `1.0.8` (`GcdtsbBL51emEq3HT`, finished `2026-12-18T13:22:44.546Z`), Actor id `ctlIcVonNrSQZPr7M`, memory 256 to 1024 MB, default memory 512 MB, default timeout 3600 seconds, `LIMITED_PERMISSIONS` with `datasets.write` only, Standby mode enabled.
+- The schema default on `categoryUrls` is the Headphones & Earbuds link on amazon.com. Passing `categories` without `"categoryUrls": []` makes Apify inject that default, so the run reads both categories (run `TcyoeBBupHChlCaB2`); the bundled CLI always sends both arrays explicitly.
+- `{}` gets the default Headphones link and 100 items (run `k5Pu88CI09YqwCydr`, capped at 1 row). Explicit empty arrays fall back to sample category `electronics/172541` with a note in `SUMMARY` (run `wzsi4cC17Uv2Z0V13`). An invalid slug or non-Best-Sellers link returns one `{"status":"no_results","message":"The run finished and found no results for this input."}` row, no `SUMMARY`, and bills 1 start plus 1 product event (runs `HhKL8y7prZWzcInvd`, `FRUOLzbejZXSKk5IR`).
+- `maxItemsPerCategory` applies per category and is capped at 100. `includeSubcategories` walks child categories level by level until `maxCategories`; each category can save up to `maxItemsPerCategory` rows and walked rows carry `parentCategoryUrl`.
+- Non-US marketplaces localize category names and can return null prices; run `lXgFtE1kQqq9les6m` on amazon.de returned `category: "Küche, Haushalt & Wohnen"`, `currency: "EUR"`, and null prices on both rows.
+- Anti-bot handling is automatic: about one request in eight gets a captcha page, the session is dropped and retried up to 6 times, then routes move from direct to Apify datacenter proxy and residential proxy in the marketplace country. No Amazon login, cookie or proxy setup is needed.
+- Pricing checked live 2026-12-30: `PAY_PER_EVENT` since `2026-10-20T22:38:46.842Z`, `$0.001` per saved product on Free (`$0.0009` Bronze, `$0.00085` Silver, `$0.0008` Gold, Platinum and Diamond) plus `$0.00005` per Actor Start event per GB with a minimum of one event (`$0.0000475` Bronze, `$0.000045` Silver, `$0.0000425` Gold and above). Store markdown twin shows `from $0.80 / 1,000 products`.
+- Memory 256 to 1024 MB always bills one start event; default and CLI memory is 512 MB. 2 rows at 512 MB cost `$0.00205` on Free, 3 rows `$0.00305`, 100 rows `$0.10005`. The CLI caps `maxTotalChargeUsd` at the worst-case Free estimate plus a `$0.001` buffer, so 3 rows send `0.00405`.
+- Standby HTTP mode returns at most 20 rows per request and requires `Authorization: Bearer <APIFY_TOKEN>`. HTTP 400, 404, 502 and 504 are not billed; HTTP 200 is the charged answer and the handler calls Actor.charge per returned row (the live run recorded 1 start event, 0 dataset-item events in chargedEventCounts, and $0.0177 idle compute). Live POST on 2026-12-30 answered HTTP 200 in 5.42 seconds with 2 rows; a request without a token answered HTTP 401 `api-token-missing`.
+- Live runs on 2026-12-30: `nZtbOjyMPCVGqcZQB` (dataset `p6QahnE9HIKVB7vpo`, Headphones top 3, 3 rows, 4.5 s); `cGjCbxdwaPiZuoULJ` (dataset `vWsPDTpSP1gNmSaIj`, electronics slug, 2 rows); `rjZgHvgOFNBb5Llxk` (dataset `wn1ba3XSlpco7bbvJ`, new releases, 2 rows); `KnMbECjvmb7i0mv1v` (dataset `jNqGeJab5skdwfMbE`, 4 categories, 8 rows); `lXgFtE1kQqq9les6m` (dataset `8f1dja0U2agfMbKdz`, amazon.de kitchen, 2 rows); `gFKuX57WSUWChpdeD` (dataset `DB9BvQnUy7VgSpoI6`, bundled CLI, 2 rows). Together the 12 batch verification runs billed 29 product events (2 sentinel rows) and 12 start events, about `$0.0296` at Free rates.
+- Bundled CLI: `skills/amazon-bestsellers-scraper/scripts/query_amazon_bestsellers.py` (standard library only, `APIFY_TOKEN` from the environment, no `--token` flag, `--dry-run`, `--category-url`, `--category`, `--marketplace`, `--list-type`, `--max-items-per-category`, `--include-subcategories`, `--max-categories`, `--language`, `--debug`, `--memory-mbytes`, `--max-charge-usd`, `--timeout`, local filters `--min-rank`, `--max-rank`, `--min-price`, `--max-price`, `--min-rating`, `--min-reviews`, `--max-reviews`, `--min-offers`, `--currency`, `--category-name`, `--asin`, `--contains`, `--has-price`, `--sort`, `--limit`, `--output`).
+- Rights: Amazon `robots.txt` answered HTTP 200 (7,947 bytes) on 2026-12-30 and does not disallow `/gp/bestsellers` or `/gp/new-releases`; it disallows account and cart paths. Product data is public and contains no personal data; check Amazon's Conditions of Use and local law before republishing. This Actor and skill are independent and not affiliated with Amazon.
+
+## Reference
+
+- Actor inputs, pricing and live runs: https://raw.githubusercontent.com/benthepythondev00/amazon-bestsellers-scraper-skill/main/skills/amazon-bestsellers-scraper/references/actor-inputs.md
+- Output fields and SUMMARY: https://raw.githubusercontent.com/benthepythondev00/amazon-bestsellers-scraper-skill/main/skills/amazon-bestsellers-scraper/references/output-fields.md
+- Amazon data notes: https://raw.githubusercontent.com/benthepythondev00/amazon-bestsellers-scraper-skill/main/skills/amazon-bestsellers-scraper/references/amazon-notes.md
+- Sample output (Headphones top 3): https://raw.githubusercontent.com/benthepythondev00/amazon-bestsellers-scraper-skill/main/skills/amazon-bestsellers-scraper/examples/real-sample-output.json
+- Sample input (electronics slug): https://raw.githubusercontent.com/benthepythondev00/amazon-bestsellers-scraper-skill/main/skills/amazon-bestsellers-scraper/examples/input-electronics-slug.json
+- Sample input (new releases): https://raw.githubusercontent.com/benthepythondev00/amazon-bestsellers-scraper-skill/main/skills/amazon-bestsellers-scraper/examples/input-electronics-new-releases.json
+- Sample input (subcategory walk): https://raw.githubusercontent.com/benthepythondev00/amazon-bestsellers-scraper-skill/main/skills/amazon-bestsellers-scraper/examples/input-electronics-subcategories.json
+- Sample input (amazon.de kitchen): https://raw.githubusercontent.com/benthepythondev00/amazon-bestsellers-scraper-skill/main/skills/amazon-bestsellers-scraper/examples/input-de-kitchen.json
+- Structured data (JSON-LD): https://raw.githubusercontent.com/benthepythondev00/amazon-bestsellers-scraper-skill/main/schema.jsonld
+- Repository: https://github.com/benthepythondev00/amazon-bestsellers-scraper-skill
+
+## Attribution
+
+Built by Ben (benthepythondev on Apify): https://apify.com/benthepythondev

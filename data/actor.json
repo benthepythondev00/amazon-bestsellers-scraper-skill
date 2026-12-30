@@ -1,0 +1,173 @@
+{
+  "actor": "benthepythondev/amazon-bestsellers-scraper",
+  "actor_id": "ctlIcVonNrSQZPr7M",
+  "name": "amazon-bestsellers-scraper",
+  "title": "Amazon Bestsellers Scraper: Full Top 100 + ASINs, No Login",
+  "description": "Amazon Bestsellers scraper for the full top 100 of any Best Sellers or New Releases category: rank, ASIN, title, clean product link, price and currency, star rating, review count, image. Walks subcategories on request. amazon.com, .co.uk, .de, .fr, .it, .es, .ca, .co.jp. No browser, no login.",
+  "seo_title": "Amazon Bestsellers Scraper: Top 100 Ranks & ASINs, No Login",
+  "seo_description": "Amazon bestsellers scraper: export the top 100 Best Sellers or New Releases per category with rank, ASIN, price, rating, reviews. 8 marketplaces.",
+  "categories": [
+    "ECOMMERCE",
+    "LEAD_GENERATION",
+    "AUTOMATION"
+  ],
+  "is_public": true,
+  "is_deprecated": false,
+  "is_listed": true,
+  "store_url": "https://apify.com/benthepythondev/amazon-bestsellers-scraper",
+  "markdown_url": "https://apify.com/benthepythondev/amazon-bestsellers-scraper.md",
+  "mcp_url": "https://mcp.apify.com/?tools=benthepythondev/amazon-bestsellers-scraper",
+  "standby": {
+    "is_enabled": true,
+    "url": "https://benthepythondev--amazon-bestsellers-scraper.apify.actor",
+    "max_requests_per_run": 4,
+    "memory_mbytes": 1024,
+    "idle_timeout_secs": 300
+  },
+  "pricing_model": "PAY_PER_EVENT",
+  "pricing_effective_since": "2026-10-20T22:38:46.842Z",
+  "pricing_events": [
+    {
+      "event": "apify-actor-start",
+      "price_usd": 5e-05,
+      "tier_prices_usd": {
+        "FREE": 5e-05,
+        "BRONZE": 4.75e-05,
+        "SILVER": 4.5e-05,
+        "GOLD": 4.25e-05
+      },
+      "title": "Actor Start"
+    },
+    {
+      "event": "apify-default-dataset-item",
+      "price_usd": 0.001,
+      "tier_prices_usd": {
+        "FREE": 0.001,
+        "BRONZE": 0.0009,
+        "SILVER": 0.00085,
+        "GOLD": 0.0008
+      },
+      "title": "Product"
+    }
+  ],
+  "default_run_options": {
+    "build": "latest",
+    "memory_mbytes": 512,
+    "timeout_secs": 3600
+  },
+  "latest_build": {
+    "build_id": "GcdtsbBL51emEq3HT",
+    "build_number": "1.0.8",
+    "finished_at": "2026-12-18T13:22:44.546Z",
+    "min_memory_mbytes": 256,
+    "max_memory_mbytes": 1024,
+    "max_run_duration_secs": null
+  },
+  "input_keys": [
+    "categories",
+    "categoryUrls",
+    "debug",
+    "includeSubcategories",
+    "language",
+    "listType",
+    "marketplace",
+    "maxCategories",
+    "maxItemsPerCategory"
+  ],
+  "input_max_items_per_category": {
+    "type": "integer",
+    "default": 100,
+    "prefill": null,
+    "minimum": 1,
+    "maximum": 100
+  },
+  "input_schema": {
+    "categories": {
+      "type": "array",
+      "maxItems": 20,
+      "editor": "stringList"
+    },
+    "categoryUrls": {
+      "type": "array",
+      "default": [
+        "https://www.amazon.com/Best-Sellers-Electronics-Headphones-Earbuds/zgbs/electronics/172541"
+      ],
+      "prefill": [
+        "https://www.amazon.com/Best-Sellers-Electronics-Headphones-Earbuds/zgbs/electronics/172541"
+      ],
+      "maxItems": 20,
+      "editor": "stringList"
+    },
+    "debug": {
+      "type": "boolean",
+      "default": false
+    },
+    "includeSubcategories": {
+      "type": "boolean",
+      "default": false
+    },
+    "language": {
+      "type": "string",
+      "default": "local",
+      "enum": [
+        "local",
+        "en"
+      ],
+      "editor": "select"
+    },
+    "listType": {
+      "type": "string",
+      "default": "bestsellers",
+      "enum": [
+        "bestsellers",
+        "new-releases"
+      ],
+      "editor": "select"
+    },
+    "marketplace": {
+      "type": "string",
+      "default": "com",
+      "enum": [
+        "com",
+        "co.uk",
+        "de",
+        "fr",
+        "it",
+        "es",
+        "ca",
+        "co.jp"
+      ],
+      "editor": "select"
+    },
+    "maxCategories": {
+      "type": "integer",
+      "default": 20,
+      "minimum": 1,
+      "maximum": 5000
+    },
+    "maxItemsPerCategory": {
+      "type": "integer",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 100
+    }
+  },
+  "actor_permission_level": "LIMITED_PERMISSIONS",
+  "run_permissions": [
+    "datasets.write"
+  ],
+  "stats": {
+    "total_runs": 234,
+    "total_users": 1,
+    "users_30_days": 1,
+    "last_run_started_at": "2026-12-30T02:20:19.091Z",
+    "public_runs_30_days": {
+      "ABORTED": 0,
+      "FAILED": 3,
+      "SUCCEEDED": 45,
+      "TIMED-OUT": 0,
+      "TOTAL": 48
+    }
+  },
+  "generated_from": "https://api.apify.com/v2/acts/benthepythondev~amazon-bestsellers-scraper"
+}

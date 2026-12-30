@@ -1,0 +1,10 @@
+{
+  "categoryUrls": [],
+  "categories": [
+    "electronics"
+  ],
+  "marketplace": "com",
+  "includeSubcategories": true,
+  "maxCategories": 4,
+  "maxItemsPerCategory": 2
+}

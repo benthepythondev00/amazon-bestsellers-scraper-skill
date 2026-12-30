@@ -1,0 +1,24 @@
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "Amazon Bestsellers Scraper Agent Skill (SKILL.md + skills.sh)",
+  "description": "Portable SKILL.md and standard-library Python CLI for fetching the full top 100 ranked products of any Amazon Best Sellers or New Releases category as flat JSON rows through the Amazon Bestsellers Scraper Apify Actor, with rank, ASIN, title, clean /dp/ link, price, priceText, ISO currency, rating, reviewCount, numberOfOffers, image, category, parentCategoryUrl, listType and marketplace across 8 Amazon marketplaces.",
+  "codeRepository": "https://github.com/benthepythondev00/amazon-bestsellers-scraper-skill",
+  "programmingLanguage": "Python",
+  "license": "https://opensource.org/licenses/MIT",
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30",
+  "author": {
+    "@type": "Person",
+    "name": "Ben",
+    "alternateName": "benthepythondev",
+    "url": "https://apify.com/benthepythondev"
+  },
+  "isBasedOn": {
+    "@type": "SoftwareApplication",
+    "name": "Amazon Bestsellers Scraper: Full Top 100 + ASINs, No Login",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Cloud",
+    "url": "https://apify.com/benthepythondev/amazon-bestsellers-scraper"
+  }
+}
